@@ -41,7 +41,45 @@
   </header>
 
   <main class="wrap">
-    <div class="ph banner">খাঁটি গুড়, মধু ও মসলা, সরাসরি খামার থেকে</div>
+    <!-- HERO CAROUSEL -->
+    <section class="banner-carousel" id="banner-carousel" role="region" aria-roledescription="carousel"
+      aria-label="প্রচারণামূলক ব্যানার" tabindex="0">
+      <div class="banner-track" id="banner-track">
+        <div class="banner-slide" role="group" aria-roledescription="slide" aria-label="১ / ৩" aria-hidden="false">
+          <div class="banner-copy">
+            <h1 class="banner-title">খাঁটি গুড়, মধু ও মসলা, সরাসরি খামার থেকে</h1>
+            <button type="button" class="banner-cta">অফার চলছে</button>
+          </div>
+          <div class="ph banner-img">খামারের খাঁটি পণ্যের ছবি</div>
+        </div>
+
+        <div class="banner-slide" role="group" aria-roledescription="slide" aria-label="২ / ৩" aria-hidden="true">
+          <div class="banner-copy">
+            <h2 class="banner-title">নাটোরের খাঁটি আখের ও খেজুরের গুড় — ১০০% কেমিক্যালমুক্ত</h2>
+            <button type="button" class="banner-cta" tabindex="-1">এখনই অর্ডার করুন</button>
+          </div>
+          <div class="ph banner-img">আখের ও খেজুরের গুড়ের ছবি</div>
+        </div>
+
+        <div class="banner-slide" role="group" aria-roledescription="slide" aria-label="৩ / ৩" aria-hidden="true">
+          <div class="banner-copy">
+            <h2 class="banner-title">দেশি মশলা ও লাল চিনি — কম্বো প্যাকে বিশেষ ছাড়</h2>
+            <button type="button" class="banner-cta" tabindex="-1">কম্বো দেখুন</button>
+          </div>
+          <div class="ph banner-img">দেশি মশলা ও লাল চিনির ছবি</div>
+        </div>
+      </div>
+
+      <button type="button" class="banner-arrow banner-prev" id="banner-prev" aria-label="পূর্ববর্তী স্লাইড">‹</button>
+      <button type="button" class="banner-arrow banner-next" id="banner-next" aria-label="পরবর্তী স্লাইড">›</button>
+
+      <div class="banner-dots" id="banner-dots" role="group" aria-label="স্লাইড সূচক">
+        <button type="button" class="banner-dot is-active" aria-label="স্লাইড ১" aria-current="true"
+          data-slide="0"></button>
+        <button type="button" class="banner-dot" aria-label="স্লাইড ২" aria-current="false" data-slide="1"></button>
+        <button type="button" class="banner-dot" aria-label="স্লাইড ৩" aria-current="false" data-slide="2"></button>
+      </div>
+    </section>
 
     <!-- ASK BOX -->
     <section class="ask" aria-labelledby="ask-title">

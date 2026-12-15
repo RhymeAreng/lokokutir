@@ -58,3 +58,140 @@ var g = document.getElementById('grid');
 for(var i = 0; i < 8; i++){
   g.insertAdjacentHTML('beforeend','<div class="card"><div class="ph img">Image</div><p class="t">Product name</p><p class="p">৳ 000</p><button class="add">Add to cart</button></div>');
 }
+
+(function initBannerCarousel(){
+  var carousel = document.getElementById('banner-carousel');
+  var track = document.getElementById('banner-track');
+  var prevBtn = document.getElementById('banner-prev');
+  var nextBtn = document.getElementById('banner-next');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#banner-dots .banner-dot'));
+  if(!carousel || !track || !dots.length) return;
+
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.banner-slide'));
+  var total = slides.length;
+  var currentIndex = 0;
+  var timerId = null;
+  var isHovered = false;
+  var isFocused = false;
+  var isTouching = false;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var touchDeltaX = 0;
+  var touchDeltaY = 0;
+  var AUTOPLAY_MS = 5000;
+
+  function render(){
+    track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+    slides.forEach(function(slide, idx){
+      var active = idx === currentIndex;
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      var cta = slide.querySelector('.banner-cta');
+      if(cta) cta.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    dots.forEach(function(dot, idx){
+      var active = idx === currentIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+
+  function stopAutoplay(){
+    if(timerId !== null){
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startAutoplay(){
+    stopAutoplay();
+    if(isHovered || isFocused || isTouching || document.hidden) return;
+    timerId = setInterval(function(){
+      goTo(currentIndex + 1, false);
+    }, AUTOPLAY_MS);
+  }
+
+  function goTo(index, resetTimer){
+    currentIndex = (index % total + total) % total;
+    render();
+    if(resetTimer !== false) startAutoplay();
+  }
+
+  if(prevBtn) prevBtn.addEventListener('click', function(){ goTo(currentIndex - 1); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ goTo(currentIndex + 1); });
+
+  dots.forEach(function(dot, idx){
+    dot.addEventListener('click', function(){
+      var target = parseInt(dot.getAttribute('data-slide'), 10);
+      goTo(isNaN(target) ? idx : target);
+    });
+  });
+
+  carousel.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft'){
+      e.preventDefault();
+      goTo(currentIndex - 1);
+    } else if(e.key === 'ArrowRight'){
+      e.preventDefault();
+      goTo(currentIndex + 1);
+    }
+  });
+
+  carousel.addEventListener('mouseenter', function(){
+    isHovered = true;
+    stopAutoplay();
+  });
+  carousel.addEventListener('mouseleave', function(){
+    isHovered = false;
+    startAutoplay();
+  });
+
+  carousel.addEventListener('focusin', function(){
+    isFocused = true;
+    stopAutoplay();
+  });
+  carousel.addEventListener('focusout', function(e){
+    if(!carousel.contains(e.relatedTarget)){
+      isFocused = false;
+      startAutoplay();
+    }
+  });
+
+  carousel.addEventListener('touchstart', function(e){
+    if(!e.touches || !e.touches.length) return;
+    isTouching = true;
+    stopAutoplay();
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchDeltaX = 0;
+    touchDeltaY = 0;
+  }, { passive: true });
+
+  carousel.addEventListener('touchmove', function(e){
+    if(!isTouching || !e.touches || !e.touches.length) return;
+    touchDeltaX = e.touches[0].clientX - touchStartX;
+    touchDeltaY = e.touches[0].clientY - touchStartY;
+  }, { passive: true });
+
+  function endTouch(){
+    if(!isTouching) return;
+    isTouching = false;
+    if(Math.abs(touchDeltaX) > 40 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY)){
+      goTo(touchDeltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+    } else {
+      startAutoplay();
+    }
+    touchDeltaX = 0;
+    touchDeltaY = 0;
+  }
+
+  carousel.addEventListener('touchend', endTouch, { passive: true });
+  carousel.addEventListener('touchcancel', endTouch, { passive: true });
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stopAutoplay();
+    else startAutoplay();
+  });
+
+  render();
+  startAutoplay();
+})();
