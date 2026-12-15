@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="utf-8">
+  <title>Deshi Prokriti</title>
+  <meta name="claude:search"
+    content="Sunlit homepage mockup for Deshi Prokriti, a Bangladeshi grocery selling honey, jaggery, sugarcane sugar and spices. A bright yellow hero banner, a white AI ask box with question tabs and chips, two large product hero cards (yellow honey card and green jaggery card) with checklists, prices and order buttons, then category tiles and a four-column product grid. Also known as a chatbot hero or product showcase landing page.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="ph logo">লোক কুটির</div>
+        <div class="ph search">Search products…</div>
+        <div class="icons">
+          <div class="ph">👤</div>
+          <div class="ph">🛒</div>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <div class="wrap">
+        <ul>
+          <li>Offer Zone</li>
+          <li>কম্বো</li>
+          <li>আখের গুঁড়ের চিনি</li>
+          <li>মশলা</li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="ph banner">খাঁটি গুড়, মধু ও মসলা, সরাসরি খামার থেকে</div>
+
+    <!-- ASK BOX -->
+    <section class="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">আপনি কী খুঁজছেন?</h2>
+      <p>পণ্য, অফার বা ডেলিভারি নিয়ে যেকোনো প্রশ্ন করুন</p>
+
+      <div class="tabs" role="tablist" id="tabs"></div>
+
+      <div class="bar">
+        <input id="input" type="text" placeholder="আমাদের পণ্য সম্পর্কে প্রশ্ন করুন…" aria-label="Ask a question">
+        <button id="mic" aria-label="Voice input">🎤</button>
+        <button id="send" aria-label="Send">➤</button>
+      </div>
+
+      <div class="chips" id="chips"></div>
+      <div class="hint">Predefined questions answer instantly. Typed questions go to the AI.</div>
+
+      <div class="answer" id="answer" hidden aria-live="polite">
+        <button class="close" id="close" aria-label="Close answer">×</button>
+        <p class="q" id="aq"></p>
+        <p class="a" id="aa"></p>
+        <div class="mini">
+          <div class="card">
+            <div class="ph img">Product</div>
+            <p class="t">Product name</p>
+            <p class="p">৳ 000</p><button class="add">Add to cart</button>
+          </div>
+          <div class="card">
+            <div class="ph img">Product</div>
+            <p class="t">Product name</p>
+            <p class="p">৳ 000</p><button class="add">Add to cart</button>
+          </div>
+          <div class="card">
+            <div class="ph img">Product</div>
+            <p class="t">Product name</p>
+            <p class="p">৳ 000</p><button class="add">Add to cart</button>
+          </div>
+        </div>
+        <div class="fallback">Not what you needed? Contact: 01XXX-XXXXXX · WhatsApp · Email</div>
+      </div>
+    </section>
+
+    <!-- PRODUCT HERO CARDS -->
+    <section class="block hero-cards" aria-label="Featured products">
+      <article class="pcard pcard-yellow">
+        <div class="pcard-top">
+          <div class="pcard-head">
+            <span class="pcard-tag">খাঁটি. প্রাকৃতিক. সরাসরি খামার থেকে।</span>
+            <span class="pcard-badge">১০০%<br>খাঁটি</span>
+          </div>
+          <div class="ph pcard-img">Product image</div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">প্রাকৃতিক মধু</p>
+          <h3 class="pcard-name">সরিষা ফুলের মধু</h3>
+          <ul class="pcard-list">
+            <li>কোনো ভেজাল বা চিনি নেই</li>
+            <li>সরাসরি খামার থেকে সংগ্রহ</li>
+            <li>সারা দেশে হোম ডেলিভারি</li>
+          </ul>
+          <div class="pcard-buy">
+            <span class="pcard-price">৳ 000</span>
+            <button class="pcard-cta">অর্ডার করুন</button>
+            <div class="pcard-rate"><span class="pcard-stars" aria-hidden="true">★★★★★</span><span>৪.৮ রেটিং · ৪৯৬ জন
+                গ্রাহক</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard pcard-green">
+        <div class="pcard-top">
+          <div class="pcard-head">
+            <span class="pcard-tag">মিষ্টি. ঘ্রাণময়. ঐতিহ্যবাহী।</span>
+            <span class="pcard-badge">৫০০<br>গ্রাম</span>
+          </div>
+          <div class="ph pcard-img">Product image</div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">আখের গুড়</p>
+          <h3 class="pcard-name">খেজুর ও আখের গুড়</h3>
+          <ul class="pcard-list">
+            <li>পুরোনো পদ্ধতিতে তৈরি</li>
+            <li>কোনো কৃত্রিম রং নেই</li>
+            <li>ফ্রেশ প্যাকেজিং, দ্রুত ডেলিভারি</li>
+          </ul>
+          <div class="pcard-buy">
+            <span class="pcard-price">৳ 000</span>
+            <button class="pcard-cta">অর্ডার করুন</button>
+            <div class="pcard-rate"><span class="pcard-stars" aria-hidden="true">★★★★★</span><span>৪.৭ রেটিং · ৩২০ জন
+                গ্রাহক</span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="block">
+      <h3>Featured Categories</h3>
+      <div class="cats">
+        <div class="ph">Honey</div>
+        <div class="ph">Oil &amp; Ghee</div>
+        <div class="ph">Dates</div>
+        <div class="ph">Spices</div>
+        <div class="ph">Nuts</div>
+        <div class="ph">Rice</div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Popular products</h3>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer>Wireframe only. Placeholder content and styling.</footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
