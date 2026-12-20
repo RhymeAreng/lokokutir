@@ -172,11 +172,15 @@ footer{margin:56px 0 28px;text-align:center;font-size:12px;color:var(--ink-muted
   .pcard-body{padding:20px 18px 22px}
   .top{gap:10px}
   .logo{width:100px}
-  .banner-slide{flex-direction:column;align-items:flex-start;gap:14px;min-height:200px;padding:24px 48px 44px}
-  .banner-img{width:100%;max-width:240px;aspect-ratio:16/9}
-  .banner-arrow{width:32px;height:32px;font-size:20px}
-  .banner-prev{left:8px}
-  .banner-next{right:8px}
+  .banner-carousel{height:auto;min-height:0;overflow:hidden}
+  .banner-carousel::before{pointer-events:none}
+  .banner-slide{flex:0 0 100%;min-width:0;min-height:0;height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0}
+  .banner-copy{flex:none;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:20px 18px 0}
+  .banner-title{font-size:clamp(22px,6vw,30px);line-height:1.4}
+  .banner-cta{min-height:44px;padding:0 22px;align-self:center;display:inline-flex;align-items:center;justify-content:center}
+  .banner-img{width:calc(100% - 36px);max-width:none;aspect-ratio:16/10;border-radius:14px;margin:16px 18px 40px}
+  .banner-arrow{display:none}
+  .banner-dots{position:absolute;bottom:14px}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .cats{gap:10px}
   .cats .ph{aspect-ratio:4/3;font-size:13px}

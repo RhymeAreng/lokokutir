@@ -172,10 +172,14 @@ for(var i = 0; i < 8; i++){
     touchDeltaY = e.touches[0].clientY - touchStartY;
   }, { passive: true });
 
-  function endTouch(){
+  function endTouch(e){
     if(!isTouching) return;
     isTouching = false;
-    if(Math.abs(touchDeltaX) > 40 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY)){
+    if(e && e.changedTouches && e.changedTouches.length){
+      touchDeltaX = e.changedTouches[0].clientX - touchStartX;
+      touchDeltaY = e.changedTouches[0].clientY - touchStartY;
+    }
+    if(Math.abs(touchDeltaX) >= 40 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY)){
       goTo(touchDeltaX < 0 ? currentIndex + 1 : currentIndex - 1);
     } else {
       startAutoplay();
